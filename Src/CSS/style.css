@@ -189,14 +189,21 @@ body > :not(nav, hr) {
 	margin-top: 1rem;
 }
 
+/* The chart sits on a surface like the one of the empty state, with a solid border: a dashed one is for the drop. */
 #chartContainer {
-    height: auto;
-    width: 95%;
-    max-width: 95vw;
-    min-height: 70vh;
-    margin-left: 1rem;
-	margin-right: 1rem;
+	height: auto;
+	min-height: 70vh;
+	margin: 0.75rem 1rem 1rem;
+	padding: 0.5rem 1rem 1rem;
+	border: 1px solid var(--bs-border-color);
+	border-radius: var(--bs-border-radius-lg);
 	overflow: hidden;
+}
+
+@media (max-width: 575.98px) {
+	#chartContainer {
+		padding: 0.25rem 0.5rem 0.5rem;
+	}
 }
 
 #comparisonTable {
@@ -515,6 +522,17 @@ body.drop-active {
 .chart-tools-status {
 	color: var(--bs-secondary-color);
 	font-size: 0.875rem;
+}
+
+/* The size and the background of the downloaded image, in the menu next to the button that downloads it. */
+.chart-image-options {
+	min-width: 16rem;
+}
+
+/* The options have the size of their text, not the fixed one of the checkboxes of the solvers. */
+.chart-image-options .form-check {
+	width: auto;
+	height: auto;
 }
 
 /* What a user may not find out alone about the table: hidden columns and how to select rows. */

@@ -198,15 +198,14 @@ function DrawChart(chart: ChartArguments, keepView = false): void {
 				title: {
 					display: true,
 					text: title,
-					font: {
-						size: 20,
-						family: `system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"`
-					}
+					font: { size: 20, weight: 600 }
 				},
 				subtitle: subtitle
 					? {
 							display: true,
-							text: WrapSubtitle(subtitle, elements.chartCanvas.clientWidth)
+							text: WrapSubtitle(subtitle, elements.chartCanvas.clientWidth),
+							// Room between the subtitle and the legend below it.
+							padding: { bottom: 12 }
 						}
 					: { display: false },
 				...(zoomOptions ? { zoom: WithToolUpdates(zoomOptions) } : {}),
@@ -334,13 +333,29 @@ function WithToolUpdates(
 }
 
 /**
- * Chart.js does not read the CSS, so the colors of the text, the grid and the tooltips come
+ * Chart.js does not read the CSS, so the colors and the font of the text, the grid and the tooltips come
  * from the Bootstrap variables of the current theme and are set as the defaults of every chart.
  */
 function ApplyChartTheme(): void {
 	const style = getComputedStyle(document.documentElement);
-	const bodyColor = style.getPropertyValue("--bs-body-color").trim();
-	const borderColor = style.getPropertyValue("--bs-border-color").trim();
+	ApplyChartColors(style);
+	ApplyChartText(style);
+}
+
+/**
+ * The value of a CSS variable of the page, or an empty string when the page has no such variable.
+ */
+function ThemeVariable(style: CSSStyleDeclaration, name: string): string {
+	return style.getPropertyValue(name).trim();
+}
+
+/**
+ * The colors of the text, the grid and the axes. The grid is the quiet one of the two, so the axes show through it.
+ */
+function ApplyChartColors(style: CSSStyleDeclaration): void {
+	const bodyColor = ThemeVariable(style, "--bs-body-color");
+	const borderColor = ThemeVariable(style, "--bs-border-color");
+	const gridColor = ThemeVariable(style, "--bs-secondary-bg") || borderColor;
 	if (bodyColor) {
 		Chart.defaults.color = bodyColor;
 	}
@@ -349,10 +364,40 @@ function ApplyChartTheme(): void {
 		 * Not `Chart.defaults.borderColor`: that is also the default color of the bars and lines,
 		 * and it stops the Colors plugin from picking colors for the data sets.
 		 */
-		Chart.defaults.scale.grid.color = borderColor;
-		Chart.defaults.scales.radialLinear.grid.color = borderColor;
+		const scale = Chart.defaults.scale;
+		if ("border" in scale) {
+			scale.border.color = borderColor;
+		}
+		scale.grid.color = gridColor;
+		Chart.defaults.scales.radialLinear.grid.color = gridColor;
 		Chart.defaults.scales.radialLinear.angleLines.color = borderColor;
 	}
+}
+
+/**
+ * The font of the page, and the size, weight and color of the text of the parts of a chart: the labels of the axes
+ * are quiet, their titles and the title of a tooltip are semibold. The size of the font that is not set here is
+ * the one of Chart.js, 12 pixels, which is also what the width of a subtitle is counted with.
+ */
+function ApplyChartText(style: CSSStyleDeclaration): void {
+	const fontFamily = ThemeVariable(style, "--bs-body-font-family");
+	const mutedColor = ThemeVariable(style, "--bs-secondary-color");
+	if (fontFamily) {
+		Chart.defaults.font.family = fontFamily;
+	}
+	if (mutedColor) {
+		Chart.defaults.scale.ticks.color = mutedColor;
+		Chart.defaults.plugins.subtitle.color = mutedColor;
+	}
+	const scale = Chart.defaults.scale;
+	if ("title" in scale) {
+		scale.title.font = { size: 13, weight: 600 };
+	}
+	Chart.defaults.plugins.legend.labels.font = { size: 13 };
+	Chart.defaults.plugins.legend.labels.padding = 14;
+	Chart.defaults.plugins.tooltip.titleFont = { size: 13, weight: 600 };
+	Chart.defaults.plugins.tooltip.padding = 10;
+	Chart.defaults.plugins.tooltip.cornerRadius = 6;
 }
 
 /**
