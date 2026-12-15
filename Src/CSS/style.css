@@ -250,6 +250,13 @@ body > :not(nav, hr) {
 	max-width: 95vw;
   }
 
+/* A solver is as tall as its text and has no margin below it, so the line under the row is as far from the
+   checkboxes as it is from the settings on the other pages. */
+#solverOptions .form-check {
+	height: auto;
+	margin-bottom: 0;
+}
+
 /* The row has margins, so without solvers (before data is loaded) it is a gap above the line. */
 .solver-options-row:not(:has(#solverOptions input)) {
 	/* Bootstrap sets display: flex with !important on .d-flex. */
