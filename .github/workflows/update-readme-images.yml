@@ -1,0 +1,36 @@
+name: Update README images
+
+# The screenshots of the README are made on Linux, as the screenshots of Tests/E2E/Visual.spec.ts are: text and lines
+# are drawn differently on other operating systems. Run this workflow on a branch, and look at the images in the
+# commit that it adds to the branch. The banner is not made here: it is set in Trebuchet MS, which the runner does not
+# have. Make it with `npm run readme:images -- --only banner`.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Make the images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run readme:images -- --only screenshots
+      - name: Commit the images
+        run: |
+          git add .github/images
+          if git diff --cached --quiet; then
+            echo "The images are up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "docs: update the README images"
+            git push
+          fi

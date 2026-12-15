@@ -18,6 +18,7 @@
 		"build": "webpack --config webpack.config.js && node scripts/build-service-worker.mjs",
 		"build:docs": "node scripts/clean-docs.mjs && typedoc --options typedoc.json",
 		"build:pages": "node scripts/build-pages.mjs",
+		"readme:images": "node scripts/readme-images.mjs",
 		"check:pages": "node scripts/build-pages.mjs --check",
 		"check:sw": "node scripts/build-service-worker.mjs --check",
 		"check:e2e-types": "tsc --noEmit -p Tests/E2E",
