@@ -271,9 +271,9 @@ body > :not(nav, hr) {
 
 .loader {
 	margin-top: 1rem;
-	border: 16px solid #ccc;
+	border: 16px solid var(--bs-border-color);
 	border-radius: 50%;
-	border-top: 16px solid #3498db;
+	border-top: 16px solid var(--bs-primary);
 	width: 80px;
 	height: 80px;
 	animation: spinner 2s linear infinite, fadeInOut 3s ease-in-out infinite;
@@ -342,7 +342,12 @@ body > :not(nav, hr) {
 
 a {
 	text-decoration: none;
-	color: #ffffff;
+}
+
+/* A link inside a button, like the download of the chart data, takes the color of the button. Every other link keeps
+   the link color of Bootstrap, so the skip link is readable in the light theme as well. */
+button > a {
+	color: inherit;
 }
 
 hr {
