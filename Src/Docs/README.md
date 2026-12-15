@@ -4,16 +4,21 @@
 
 <p align="center">
 <a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis/releases">
-    <img alt="Releases" src="https://img.shields.io/github/v/release/Oscar-97/VIVA-Benchmark-Data-Analysis"/>
+    <img alt="Releases" src="https://img.shields.io/github/v/release/Oscar-97/VIVA-Benchmark-Data-Analysis?style=flat"/>
 </a>
 <a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis?tab=MIT-1-ov-file#readme">
-    <img alt="License" src="https://img.shields.io/badge/License-MIT-brightgreen"/>
+    <img alt="License" src="https://img.shields.io/badge/License-MIT-brightgreen?style=flat"/>
 </a>
-<img alt="Languages" src="https://img.shields.io/github/languages/count/Oscar-97/VIVA-Benchmark-Data-Analysis"/>
+<a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis/actions/workflows/ci.yml">
+    <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Oscar-97/VIVA-Benchmark-Data-Analysis/ci.yml?style=flat&label=CI"/>
+</a>
 <img alt="TypeScript" src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat&logo=typescript&logoColor=white"/>
 <img alt="Webpack" src="https://img.shields.io/badge/webpack-%238DD6F9.svg?style=flat&logo=webpack&logoColor=black"/>
 <img alt="Bootstrap" src="https://img.shields.io/badge/bootstrap-%23563D7C.svg?style=flat&logo=bootstrap&logoColor=white"/>
 <img alt="Chart.js" src="https://img.shields.io/badge/chart.js-F5788D.svg?style=flat&logo=chart.js&logoColor=white"/>
+<img alt="DataTables" src="https://img.shields.io/badge/DataTables-1F6FB2.svg?style=flat"/>
+<img alt="jQuery" src="https://img.shields.io/badge/jquery-0769AD.svg?style=flat&logo=jquery&logoColor=white"/>
+<img alt="mathjs" src="https://img.shields.io/badge/mathjs-B5390F.svg?style=flat"/>
 </p>
 
 Building on the concept and implementation of [PAVER 2.0](https://github.com/coin-or/paver), the main goal of VIVA is to allow end users to interact with their own uploaded benchmark data from mathematical optimization problems and their solvers. The data is presented in a tabular format, with the added ability to visualize specific results through various plots, making it easier to understand and interpret the data. 
