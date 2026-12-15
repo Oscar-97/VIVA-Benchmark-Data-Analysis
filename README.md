@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img alt="VIVA Banner" src="Docs/Images/VIVA_BANNER.png">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/banner-dark.png">
+    <img alt="VIVA Banner" src="Docs/Images/VIVA_BANNER.png">
+  </picture>
 </h1>
 
 <p align="center">
