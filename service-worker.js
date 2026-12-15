@@ -1,6 +1,6 @@
 // @generated-start
 // This block is written by scripts/build-service-worker.mjs (npm run build). Do not edit it by hand.
-const CACHE_NAME = "VIVA-cache-1.2.0-72829b9923b7";
+const CACHE_NAME = "VIVA-cache-1.2.0-6ddf8f0b4f50";
 const filesToCache = [
 	"/",
 	"manifest.json",
