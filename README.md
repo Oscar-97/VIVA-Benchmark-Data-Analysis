@@ -21,7 +21,6 @@
 <img alt="Chart.js" src="https://img.shields.io/badge/chart.js-F5788D.svg?style=flat&logo=chart.js&logoColor=white"/>
 <img alt="DataTables" src="https://img.shields.io/badge/DataTables-1F6FB2.svg?style=flat"/>
 <img alt="jQuery" src="https://img.shields.io/badge/jquery-0769AD.svg?style=flat&logo=jquery&logoColor=white"/>
-<img alt="mathjs" src="https://img.shields.io/badge/mathjs-B5390F.svg?style=flat"/>
 </p>
 
 # VIVA – Benchmark Data Analysis
@@ -34,7 +33,7 @@ The usage guide (buttons, supported file formats) is in [`Src/Docs/README.md`](S
 
 VIVA builds on the concept of [PAVER 2.0](https://github.com/coin-or/paver). The demo data comes from the [miplib2010 examples](https://github.com/coin-or/Paver/tree/master/examples/miplib2010); the `.solu` files of [MINLPLib](https://www.minlplib.org/minlplib.solu), [MIPLIB 2017](https://miplib.zib.de/downloads/miplib2017-v26.solu) and [MIPLIB 2010](https://miplib2010.zib.de/download/miplib2010_all.solu) can be loaded from the navigation menu.
 
-Built with TypeScript, Chart.js, DataTables, jQuery, mathjs, Webpack and Bootstrap.
+Built with TypeScript, Chart.js, DataTables, jQuery, Webpack and Bootstrap.
 
 ## Screenshots
 
