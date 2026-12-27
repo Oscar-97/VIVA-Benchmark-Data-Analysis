@@ -1,4 +1,4 @@
-import { expect, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -107,6 +107,19 @@ export async function ImportFiles(
 	} else {
 		await importButton.dispatchEvent("click");
 	}
+}
+
+/**
+ * The header of a column of the table, by its title, as the user sees it. A hidden column has no header.
+ *
+ * DataTables also keeps a copy of every header in the body of the table, with no height, to size the columns. A test
+ * that asks for the headers that are visible gets that copy as well when the browser gives it a box of a pixel or two,
+ * as Chromium can on Linux, so the locator names the part of the table that has the headers that are shown.
+ */
+export function ColumnHeader(page: Page, title: string): Locator {
+	return page.locator(
+		`.dt-scroll-head th:has(.dt-column-title:text-is("${title}"))`
+	);
 }
 
 /**

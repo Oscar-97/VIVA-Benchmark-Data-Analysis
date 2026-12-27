@@ -42,6 +42,14 @@ async function DownloadImage(page: Page): Promise<Buffer> {
 }
 
 /**
+ * Opens the menu next to the button that downloads the image, where the size and the background are chosen.
+ */
+async function OpenImageOptions(page: Page): Promise<void> {
+	await page.locator("#chartImageOptionsButton").click();
+	await expect(page.locator("#chartImageOptions")).toBeVisible();
+}
+
+/**
  * The size of a PNG image, and how transparent its first pixel is.
  */
 async function ImageOf(
@@ -199,7 +207,8 @@ test.describe("Chart tools", () => {
 		const before = await canvasWidth();
 
 		const standard = await ImageOf(page, await DownloadImage(page));
-		await page.selectOption("#chartImageResolution", "2");
+		await OpenImageOptions(page);
+		await page.locator("#chartImageResolution2").check();
 		const larger = await ImageOf(page, await DownloadImage(page));
 
 		expect(standard.width).toBe(before);
@@ -215,11 +224,31 @@ test.describe("Chart tools", () => {
 		await ShowChart(page, "Src/Pages/solver_time.html");
 
 		const withBackground = await ImageOf(page, await DownloadImage(page));
-		await page.selectOption("#chartImageBackground", "transparent");
+		await OpenImageOptions(page);
+		await page.locator("#chartImageBackgroundTransparent").check();
 		const transparent = await ImageOf(page, await DownloadImage(page));
 
 		expect(withBackground.cornerAlpha).toBe(255);
 		expect(transparent.cornerAlpha).toBe(0);
+	});
+
+	test("choose the size of the image in the menu with the keyboard", async ({
+		page
+	}) => {
+		await ShowChart(page, "Src/Pages/solver_time.html");
+		await OpenImageOptions(page);
+
+		// The menu has radio buttons, so the arrow keys move between them and do not move out of the menu.
+		await page.locator("#chartImageResolution1").focus();
+		await page.keyboard.press("ArrowDown");
+
+		await expect(page.locator("#chartImageResolution2")).toBeChecked();
+		await expect(page.locator("#chartImageOptions")).toBeVisible();
+
+		await page.keyboard.press("Escape");
+
+		await expect(page.locator("#chartImageOptions")).toBeHidden();
+		await expect(page.locator("#chartImageOptionsButton")).toBeFocused();
 	});
 
 	test("leave out the zoom on a chart that cannot be zoomed", async ({

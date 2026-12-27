@@ -1,14 +1,12 @@
-import { test, expect, Page } from "@playwright/test";
-import { CollectPageErrors, PageUrl, ViewTable } from "./Helpers";
+import { test, expect } from "@playwright/test";
+import {
+	CollectPageErrors,
+	ColumnHeader as Header,
+	PageUrl,
+	ViewTable
+} from "./Helpers";
 
 const ROWS = "table#dataTableGenerated > tbody > tr";
-
-/**
- * The header of a visible column of the table, by its title.
- */
-function Header(page: Page, title: string): ReturnType<Page["locator"]> {
-	return page.locator(`th:visible:has(.dt-column-title:text-is("${title}"))`);
-}
 
 test.describe("The columns of the table", () => {
 	let errors: string[];

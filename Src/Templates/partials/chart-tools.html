@@ -8,22 +8,29 @@
       >
         <i class="bi bi-zoom-out"></i> Reset Zoom
       </button>
-      <button
-        id="showAllSeriesButton"
-        class="btn btn-dark btn-sm"
-        type="button"
-        title="Show all data sets of the chart."
+      <div
+        id="chartSeriesGroup"
+        class="btn-group btn-group-sm"
+        role="group"
+        aria-label="Data sets"
       >
-        <i class="bi bi-eye"></i> Show All
-      </button>
-      <button
-        id="hideAllSeriesButton"
-        class="btn btn-dark btn-sm"
-        type="button"
-        title="Hide all data sets of the chart, to show only the ones you pick in the legend."
-      >
-        <i class="bi bi-eye-slash"></i> Hide All
-      </button>
+        <button
+          id="showAllSeriesButton"
+          class="btn btn-dark"
+          type="button"
+          title="Show all data sets of the chart."
+        >
+          <i class="bi bi-eye"></i> Show All
+        </button>
+        <button
+          id="hideAllSeriesButton"
+          class="btn btn-dark"
+          type="button"
+          title="Hide all data sets of the chart, to show only the ones you pick in the legend."
+        >
+          <i class="bi bi-eye-slash"></i> Hide All
+        </button>
+      </div>
       <button
         id="chartTableToggleButton"
         class="btn btn-dark btn-sm"
@@ -34,37 +41,102 @@
       >
         <i class="bi bi-table"></i> Show as table
       </button>
-      <button
-        id="downloadChartImageButton"
-        class="btn btn-dark btn-sm"
-        type="button"
-        title="Download the chart as an image."
-      >
-        <i class="bi bi-file-earmark-image"></i> Download Image
-      </button>
-      <label class="visually-hidden" for="chartImageResolution"
-        >Size of the image</label
-      >
-      <select
-        id="chartImageResolution"
-        class="form-select form-select-sm w-auto"
-        title="The size of the downloaded image. A larger image is drawn again at a higher resolution, for print."
-      >
-        <option value="1" selected>Standard size (1×)</option>
-        <option value="2">Print size (2×)</option>
-        <option value="3">Large (3×)</option>
-      </select>
-      <label class="visually-hidden" for="chartImageBackground"
-        >Background of the image</label
-      >
-      <select
-        id="chartImageBackground"
-        class="form-select form-select-sm w-auto"
-        title="The background of the downloaded image."
-      >
-        <option value="page" selected>Page background</option>
-        <option value="transparent">Transparent background</option>
-      </select>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Image">
+        <button
+          id="downloadChartImageButton"
+          class="btn btn-dark"
+          type="button"
+          title="Download the chart as an image."
+        >
+          <i class="bi bi-file-earmark-image"></i> Download Image
+        </button>
+        <button
+          id="chartImageOptionsButton"
+          class="btn btn-dark dropdown-toggle dropdown-toggle-split"
+          type="button"
+          data-bs-toggle="dropdown"
+          data-bs-auto-close="outside"
+          aria-expanded="false"
+          aria-label="Size and background of the image"
+          title="The size and the background of the downloaded image."
+        ></button>
+        <div
+          id="chartImageOptions"
+          class="dropdown-menu dropdown-menu-end p-3 chart-image-options"
+        >
+          <fieldset class="mb-3">
+            <legend class="fs-6 fw-semibold mb-1">Size of the image</legend>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="chartImageResolution"
+                id="chartImageResolution1"
+                value="1"
+                checked
+              />
+              <label class="form-check-label" for="chartImageResolution1"
+                >Standard size (1×)</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="chartImageResolution"
+                id="chartImageResolution2"
+                value="2"
+              />
+              <label class="form-check-label" for="chartImageResolution2"
+                >Print size (2×)</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="chartImageResolution"
+                id="chartImageResolution3"
+                value="3"
+              />
+              <label class="form-check-label" for="chartImageResolution3"
+                >Large (3×)</label
+              >
+            </div>
+            <div class="form-text">
+              A larger image is drawn again at a higher resolution, for print.
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="fs-6 fw-semibold mb-1">Background of the image</legend>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="chartImageBackground"
+                id="chartImageBackgroundPage"
+                value="page"
+                checked
+              />
+              <label class="form-check-label" for="chartImageBackgroundPage"
+                >Page background</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="chartImageBackground"
+                id="chartImageBackgroundTransparent"
+                value="transparent"
+              />
+              <label class="form-check-label" for="chartImageBackgroundTransparent"
+                >Transparent background</label
+              >
+            </div>
+          </fieldset>
+        </div>
+      </div>
       <span
         id="chartToolsStatus"
         class="chart-tools-status"

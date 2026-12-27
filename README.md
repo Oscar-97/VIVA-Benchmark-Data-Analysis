@@ -1,19 +1,26 @@
 <h1 align="center">
-  <img alt="VIVA Banner" src="Docs/Images/VIVA_BANNER.png">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/banner-dark.png">
+    <img alt="VIVA Banner" src="Docs/Images/VIVA_BANNER.png">
+  </picture>
 </h1>
 
 <p align="center">
 <a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis/releases">
-    <img alt="Releases" src="https://img.shields.io/github/v/release/Oscar-97/VIVA-Benchmark-Data-Analysis"/>
+    <img alt="Releases" src="https://img.shields.io/github/v/release/Oscar-97/VIVA-Benchmark-Data-Analysis?style=flat"/>
 </a>
 <a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis?tab=MIT-1-ov-file#readme">
-    <img alt="License" src="https://img.shields.io/badge/License-MIT-brightgreen"/>
+    <img alt="License" src="https://img.shields.io/badge/License-MIT-brightgreen?style=flat"/>
 </a>
-<img alt="Languages" src="https://img.shields.io/github/languages/count/Oscar-97/VIVA-Benchmark-Data-Analysis"/>
+<a href="https://github.com/Oscar-97/VIVA-Benchmark-Data-Analysis/actions/workflows/ci.yml">
+    <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Oscar-97/VIVA-Benchmark-Data-Analysis/ci.yml?style=flat&label=CI"/>
+</a>
 <img alt="TypeScript" src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat&logo=typescript&logoColor=white"/>
 <img alt="Webpack" src="https://img.shields.io/badge/webpack-%238DD6F9.svg?style=flat&logo=webpack&logoColor=black"/>
 <img alt="Bootstrap" src="https://img.shields.io/badge/bootstrap-%23563D7C.svg?style=flat&logo=bootstrap&logoColor=white"/>
 <img alt="Chart.js" src="https://img.shields.io/badge/chart.js-F5788D.svg?style=flat&logo=chart.js&logoColor=white"/>
+<img alt="DataTables" src="https://img.shields.io/badge/DataTables-1F6FB2.svg?style=flat"/>
+<img alt="jQuery" src="https://img.shields.io/badge/jquery-0769AD.svg?style=flat&logo=jquery&logoColor=white"/>
 </p>
 
 # VIVA – Benchmark Data Analysis
@@ -26,7 +33,46 @@ The usage guide (buttons, supported file formats) is in [`Src/Docs/README.md`](S
 
 VIVA builds on the concept of [PAVER 2.0](https://github.com/coin-or/paver). The demo data comes from the [miplib2010 examples](https://github.com/coin-or/Paver/tree/master/examples/miplib2010); the `.solu` files of [MINLPLib](https://www.minlplib.org/minlplib.solu), [MIPLIB 2017](https://miplib.zib.de/downloads/miplib2017-v26.solu) and [MIPLIB 2010](https://miplib2010.zib.de/download/miplib2010_all.solu) can be loaded from the navigation menu.
 
-Built with TypeScript, Chart.js, DataTables, jQuery, mathjs, Webpack and Bootstrap.
+Built with TypeScript, Chart.js, DataTables, jQuery, Webpack and Bootstrap.
+
+## Screenshots
+
+The pages with the three trace files of `Tests/TestData/`, in the theme that GitHub shows you.
+
+### Performance profile
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/performance-profile-dark.png">
+  <img alt="The absolute performance profile of three solvers, with the tools above the chart" src=".github/images/performance-profile-light.png">
+</picture>
+
+### Table
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/table-dark.png">
+  <img alt="The table of the results, with its buttons and the search" src=".github/images/table-light.png">
+</picture>
+
+### Solver time
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/solver-time-dark.png">
+  <img alt="The average, minimum, maximum and standard deviation of the solver time of each solver" src=".github/images/solver-time-light.png">
+</picture>
+
+### Termination status
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/termination-status-dark.png">
+  <img alt="The number of instances of each termination status, per solver" src=".github/images/termination-status-light.png">
+</picture>
+
+### Compare solvers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/compare-solvers-dark.png">
+  <img alt="Two solvers compared on how many instances each is better, worse or equal" src=".github/images/compare-solvers-light.png">
+</picture>
 
 ## Requirements
 
@@ -41,6 +87,7 @@ Built with TypeScript, Chart.js, DataTables, jQuery, mathjs, Webpack and Bootstr
 | `npm start`                        | Webpack dev server                                                       |
 | `npm run build`                    | Builds `Dist/` and regenerates the cache list of `service-worker.js`     |
 | `npm run build:pages`              | Regenerates `report.html` and `Src/Pages/*.html` from `Src/Templates`    |
+| `npm run readme:images`            | Makes the README images in `.github/images`; build first                 |
 | `npm run check:pages` / `check:sw` | Fail if the generated pages or the service worker are out of date        |
 | `npm run lint` / `lint:fix`        | ESLint and Prettier                                                      |
 | `npx tsc --noEmit`                 | Type check                                                               |

@@ -21,8 +21,14 @@ export default defineConfig({
 	expect: {
 		timeout: 15_000
 	},
+	// On CI the "github" reporter adds the failed tests as annotations to the run, so they are in the summary of the
+	// checks and not only in the log.
 	reporter: onCI
-		? [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]]
+		? [
+				["list"],
+				["github"],
+				["html", { open: "never", outputFolder: "playwright-report" }]
+			]
 		: [["list"]],
 	use: {
 		...devices["Desktop Chrome"],

@@ -8,6 +8,7 @@ Browser app (PWA) for analyzing optimization-solver benchmark data. TypeScript (
 - `npm test` – all jest tests; `npm run test:functions` (unit tests and the checks of the generated files); `npm run test:coverage` (the unit tests with coverage and its thresholds in `package.json`); `npm run test:ui` (`@playwright/test`, headless Chromium, configured in `playwright.config.ts`: the tests open the pages via `file://`, the offline test serves the app on localhost; run `npm run build` first, and `npx playwright install chromium` once; `npm run test:ui:update` rewrites the text snapshots in `Tests/E2E/__snapshots__/`, check the difference). The screenshots of `Visual.spec.ts` (`npm run test:visual`) are made on Linux only: run the workflow "Update screenshots" to make or update them, never commit ones from another operating system
 - `npm run lint` / `npm run lint:fix` – eslint + prettier
 - `npm run build:pages` – regenerate `report.html` and `Src/Pages/*.html` from `Src/Templates`; `npm run check:pages` fails if they are out of date
+- `npm run readme:images` – makes the images of the README into `.github/images`: screenshots of five pages with the demo files in the light and dark theme, and the dark banner (`-- --only banner|screenshots`, `-- --out <folder>`); run `npm run build` first. Any operating system will do, as no test compares them, unlike the screenshots of `Visual.spec.ts`
 - `npm run build:docs` – typedoc into `Docs/`
 - `npm run release` / `release:web` – gulp packaging into `Release/`
 - Type check only: `npx tsc --noEmit`

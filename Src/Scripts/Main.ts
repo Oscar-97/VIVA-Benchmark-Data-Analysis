@@ -19,7 +19,7 @@ import "datatables.net-datetime/css";
 /**
  * CSS.
  */
-import "../css/style.css";
+import "../CSS/style.css";
 
 import { Bootstrap } from "./App/Bootstrap";
 

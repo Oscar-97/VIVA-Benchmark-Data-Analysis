@@ -14,11 +14,11 @@ export type AnyChart = Chart<keyof ChartTypeRegistry, unknown[], string>;
 function FindTools(): {
 	tools: HTMLElement;
 	resetZoom: HTMLButtonElement | null;
+	seriesGroup: HTMLElement | null;
 	showAll: HTMLButtonElement | null;
 	hideAll: HTMLButtonElement | null;
 	download: HTMLButtonElement | null;
-	resolution: HTMLSelectElement | null;
-	background: HTMLSelectElement | null;
+	imageOptions: HTMLElement | null;
 	status: HTMLElement | null;
 } | null {
 	const tools = FindElement<HTMLElement>("chartTools");
@@ -28,11 +28,11 @@ function FindTools(): {
 	return {
 		tools,
 		resetZoom: FindElement<HTMLButtonElement>("resetZoomButton"),
+		seriesGroup: FindElement<HTMLElement>("chartSeriesGroup"),
 		showAll: FindElement<HTMLButtonElement>("showAllSeriesButton"),
 		hideAll: FindElement<HTMLButtonElement>("hideAllSeriesButton"),
 		download: FindElement<HTMLButtonElement>("downloadChartImageButton"),
-		resolution: FindElement<HTMLSelectElement>("chartImageResolution"),
-		background: FindElement<HTMLSelectElement>("chartImageBackground"),
+		imageOptions: FindElement<HTMLElement>("chartImageOptions"),
 		status: FindElement<HTMLElement>("chartToolsStatus")
 	};
 }
@@ -96,12 +96,13 @@ export function UpdateChartTools(chart: AnyChart): void {
 		found.resetZoom.disabled = !zoomable || !chart.isZoomedOrPanned();
 	}
 	// Showing and hiding data sets only means something when there are several.
+	if (found.seriesGroup) {
+		found.seriesGroup.hidden = total < 2;
+	}
 	if (found.showAll) {
-		found.showAll.hidden = total < 2;
 		found.showAll.disabled = shown === total;
 	}
 	if (found.hideAll) {
-		found.hideAll.hidden = total < 2;
 		found.hideAll.disabled = shown === 0;
 	}
 	if (found.status) {
@@ -177,17 +178,26 @@ export function ImagePixelRatio(
 }
 
 /**
- * Reads what the user chose for the image from the selectors of the tools.
+ * The value of the option that is chosen in a group of radio buttons of the menu of the image.
  */
-function ReadImageOptions(found: {
-	resolution: HTMLSelectElement | null;
-	background: HTMLSelectElement | null;
-}): ImageOptions {
-	const scale = Number(found.resolution?.value);
+function ChosenOption(menu: HTMLElement | null, name: string): string | null {
+	return (
+		menu?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)
+			?.value ?? null
+	);
+}
+
+/**
+ * Reads what the user chose for the image from the menu of the tools.
+ */
+function ReadImageOptions(menu: HTMLElement | null): ImageOptions {
+	const scale = Number(ChosenOption(menu, "chartImageResolution"));
 	return {
 		scale: Number.isFinite(scale) && scale >= 1 ? scale : 1,
 		background:
-			found.background?.value === "transparent" ? "transparent" : "page"
+			ChosenOption(menu, "chartImageBackground") === "transparent"
+				? "transparent"
+				: "page"
 	};
 }
 
@@ -301,6 +311,11 @@ export function WireChartTools(
 	});
 	found.download?.addEventListener("click", () => {
 		const chart = getChart();
-		if (chart) DownloadChartImage(chart, getTitle(), ReadImageOptions(found));
+		if (chart)
+			DownloadChartImage(
+				chart,
+				getTitle(),
+				ReadImageOptions(found.imageOptions)
+			);
 	});
 }
