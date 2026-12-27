@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test";
 import * as fs from "fs";
 import {
 	CollectPageErrors,
+	ColumnHeader,
 	ExpectNotification,
 	ImportFiles,
 	PageUrl,
@@ -360,7 +361,7 @@ test.describe("Table page", () => {
 	test("Sort table and hide columns", async ({ page }) => {
 		await ImportAndView(page, ["shotALL.trc"], SHOT_LOADED);
 		const header = (title: string): ReturnType<Page["locator"]> =>
-			page.locator(`th:visible:has(.dt-column-title:text-is("${title}"))`);
+			ColumnHeader(page, title);
 
 		await expect(page.locator(FIRST_CELL)).toHaveText("alan");
 
@@ -421,7 +422,7 @@ test.describe("Table page", () => {
 		await ImportAndView(page, ["shotALL.trc"], SHOT_LOADED);
 		const hint = page.locator("#tableHint");
 		const header = (title: string): ReturnType<Page["locator"]> =>
-			page.locator(`th:visible:has(.dt-column-title:text-is("${title}"))`);
+			ColumnHeader(page, title);
 		const original = await hint.innerText();
 
 		await page.locator(".dt-search input").fill("watercontamination");
