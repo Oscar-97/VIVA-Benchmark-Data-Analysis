@@ -36,6 +36,45 @@ VIVA builds on the concept of [PAVER 2.0](https://github.com/coin-or/paver). The
 
 Built with TypeScript, Chart.js, DataTables, jQuery, mathjs, Webpack and Bootstrap.
 
+## Screenshots
+
+The pages with the three trace files of `Tests/TestData/`, in the theme that GitHub shows you.
+
+### Performance profile
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/performance-profile-dark.png">
+  <img alt="The absolute performance profile of three solvers, with the tools above the chart" src=".github/images/performance-profile-light.png">
+</picture>
+
+### Table
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/table-dark.png">
+  <img alt="The table of the results, with its buttons and the search" src=".github/images/table-light.png">
+</picture>
+
+### Solver time
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/solver-time-dark.png">
+  <img alt="The average, minimum, maximum and standard deviation of the solver time of each solver" src=".github/images/solver-time-light.png">
+</picture>
+
+### Termination status
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/termination-status-dark.png">
+  <img alt="The number of instances of each termination status, per solver" src=".github/images/termination-status-light.png">
+</picture>
+
+### Compare solvers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/compare-solvers-dark.png">
+  <img alt="Two solvers compared on how many instances each is better, worse or equal" src=".github/images/compare-solvers-light.png">
+</picture>
+
 ## Requirements
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24` and npm, to build and test.
@@ -49,6 +88,7 @@ Built with TypeScript, Chart.js, DataTables, jQuery, mathjs, Webpack and Bootstr
 | `npm start`                        | Webpack dev server                                                       |
 | `npm run build`                    | Builds `Dist/` and regenerates the cache list of `service-worker.js`     |
 | `npm run build:pages`              | Regenerates `report.html` and `Src/Pages/*.html` from `Src/Templates`    |
+| `npm run readme:images`            | Makes the README images in `.github/images`; build first                 |
 | `npm run check:pages` / `check:sw` | Fail if the generated pages or the service worker are out of date        |
 | `npm run lint` / `lint:fix`        | ESLint and Prettier                                                      |
 | `npx tsc --noEmit`                 | Type check                                                               |
