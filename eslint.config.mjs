@@ -27,7 +27,9 @@ export default tseslint.config(
 	{
 		// The page generator and its templates run in Node.
 		files: ["scripts/**/*.mjs", "Src/Templates/**/*.mjs"],
-		languageOptions: { globals: { ...globals.node } }
+		languageOptions: { globals: { ...globals.node } },
+		// The files are LF in the repository and CRLF in a Windows checkout, as the TypeScript files are.
+		rules: { "prettier/prettier": ["error", { endOfLine: "auto" }] }
 	},
 	{
 		files: ["**/*.ts", "**/*.tsx", "**/*.html"],
