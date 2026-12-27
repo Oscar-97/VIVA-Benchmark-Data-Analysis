@@ -189,6 +189,12 @@ body > :not(nav, hr) {
 	margin-top: 1rem;
 }
 
+/* A setting is as wide as its longest text, so the select of the filters, with its long names, was wider than a
+   phone with a font that is wider than the one of Windows. It shrinks to the page and does not make it scroll. */
+main > .d-flex > .col-auto {
+	max-width: 100%;
+}
+
 /* The chart sits on a surface like the one of the empty state, with a solid border: a dashed one is for the drop. */
 #chartContainer {
 	height: auto;
